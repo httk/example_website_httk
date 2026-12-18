@@ -29,7 +29,7 @@ lint:
 	$(PYTHON) -m ruff check src tests
 
 typecheck_pyright:
-	$(PYTHON) -m pyright
+	$(PYTHON) -m pyright --pythonpath "$$($(PYTHON) -c 'import sys; print(sys.executable)')"
 
 typecheck:
 	$(PYTHON) -m mypy
